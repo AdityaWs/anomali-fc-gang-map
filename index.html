@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Kontrol Wilayah: Perang Geng</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        body { margin: 0; padding: 0; background: #1a1a1a; color: white; font-family: sans-serif; }
+        #map { height: 100vh; width: 100%; }
+        .judul-peta {
+            position: absolute; top: 10px; left: 50px; z-index: 1000;
+            background: rgba(0,0,0,0.8); padding: 10px 20px;
+            border: 1px solid #444; border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="judul-peta">
+        <h2 style="margin:0; color:#ff4444;">Anomali FC - Gang Territory Map</h2>
+        <small>Versi Lore 1.0</small>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-kmz@latest/dist/leaflet-kmz.js"></script>
+
+    <script>
+
+        const daftarWilayahGeng = [
+            './kmz/Son of Bhizer.kmz',
+            './kmz/Febrihito Parunia.kmz',
+            './kmz/Adiskhan Empire.kmz',
+            './kmz/Rafi Al-Mesir Calliphate of Pakis Empire.kmz',
+            './kmz/Tanjurang Friendship Alliance.kmz',
+            './kmz/Jayakarta Friendship Alliance.kmz',
+            './kmz/Free Street of Berkat.kmz',
+            './kmz/Landak Mesir.kmz',
+            './kmz/Mount Putri - Sukabumian Commonwealth.kmz',
+            './kmz/Bekasi Streets.kmz',
+        ];
+
+        var map = L.map('map').setView([-6.20, 106.81], 12);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO'
+        }).addTo(map);
+
+        var kmzParser = L.kmzLayer().addTo(map);
+
+        daftarWilayahGeng.forEach(function(namaFile) {
+            kmzParser.load(namaFile); 
+            console.log("Memuat wilayah: " + namaFile);
+        });
+
+        var control = L.control.layers(null, null, { collapsed: false }).addTo(map);
+        
+        kmzParser.on('load', function(e) {
+            control.addOverlay(e.layer, e.name);
+        });
+    </script>
+
+</body>
+</html>
