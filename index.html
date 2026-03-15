@@ -57,7 +57,10 @@
             console.log("Memuat wilayah: " + namaFile);
         });
 
-        var control = L.control.layers(null, null, { collapsed: false }).addTo(map);
+        var control = L.control.layers(null, null, {
+            collapsed: true,
+            position: 'bottomright'
+        }).addTo(map);
         
         kmzParser.on('load', function(e) {
             control.addOverlay(e.layer, e.name);
